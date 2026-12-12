@@ -1,0 +1,4 @@
+Injected HA sum XOR -> OR in a temporary copy. Expected failure detected:
+VCD info: dumpfile reports/multiplier.vcd opened for output.
+FATAL: tb/tb_multiplier.sv:27: CORE a=3 b=3 got=15 expected=9
+       Time: 531000  Scope: tb_multiplier.apply_case

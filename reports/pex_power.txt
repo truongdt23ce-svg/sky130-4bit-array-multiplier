@@ -1,0 +1,2 @@
+Excerpt from archived reports/pex_full.log (ngspice measurement):
+pavg                =  2.807867e-05 from=  1.000000e-09 to=  2.560000e-05

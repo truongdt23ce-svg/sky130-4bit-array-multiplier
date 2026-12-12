@@ -1,0 +1,48 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_V7STJ5 in circuit nand2 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_GBDBT9 in circuit nand2 (0)(2 instances)
+
+Subcircuit summary:
+Circuit 1: nand2                           |Circuit 2: nand2                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__nfet_01v8 (2)                |sky130_fd_pr__nfet_01v8 (2)                
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nand2                           |Circuit 2: nand2                           
+-------------------------------------------|-------------------------------------------
+B                                          |B                                          
+A                                          |A                                          
+VDD                                        |VDD                                        
+Y                                          |Y                                          
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nand2 and nand2 are equivalent.
+
+Subcircuit summary:
+Circuit 1: xor2                            |Circuit 2: xor2                            
+-------------------------------------------|-------------------------------------------
+nand2 (4)                                  |nand2 (4)                                  
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: xor2                            |Circuit 2: xor2                            
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+A                                          |A                                          
+B                                          |B                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes xor2 and xor2 are equivalent.
+Circuits match uniquely.

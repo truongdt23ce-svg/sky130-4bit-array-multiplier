@@ -1,0 +1,2 @@
+VCD info: dumpfile reports/gate_registered.vcd opened for output.
+PASS: arithmetic=256/256 pairs=256/256 checked_cycles=266 resets=3 bubbles=4

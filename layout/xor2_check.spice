@@ -1,0 +1,24 @@
+* NGSPICE file created from xor2.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_01v8_V7STJ5 a_15_n200# w_n211_n419# a_n33_n297# a_n73_n200#
+X0 a_15_n200# a_n33_n297# a_n73_n200# w_n211_n419# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_GBDBT9 a_15_n200# a_n175_n374# a_n73_n200# a_n33_n288#
+X0 a_15_n200# a_n33_n288# a_n73_n200# a_n175_n374# sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt nand2 A B Y VDD m1_158_n718# VSS
+Xsky130_fd_pr__pfet_01v8_V7STJ5_0 Y VDD A VDD sky130_fd_pr__pfet_01v8_V7STJ5
+Xsky130_fd_pr__pfet_01v8_V7STJ5_1 Y VDD B VDD sky130_fd_pr__pfet_01v8_V7STJ5
+Xsky130_fd_pr__nfet_01v8_GBDBT9_0 m1_158_n718# VSS Y A sky130_fd_pr__nfet_01v8_GBDBT9
+Xsky130_fd_pr__nfet_01v8_GBDBT9_1 VSS VSS m1_158_n718# B sky130_fd_pr__nfet_01v8_GBDBT9
+.ends
+
+.subckt xor2
+Xnand2_0 nand2_2/B VSUBS nand2_2/B nand2_2/B VSUBS VSUBS nand2
+Xnand2_1 nand2_2/B nand2_2/B nand2_3/A nand2_1/VDD nand2_1/m1_158_n718# VSUBS nand2
+Xnand2_2 VSUBS nand2_2/B nand2_3/B nand2_2/VDD nand2_2/m1_158_n718# VSUBS nand2
+Xnand2_3 nand2_3/A nand2_3/B nand2_3/Y nand2_3/VDD nand2_3/m1_158_n718# VSUBS nand2
+.ends
+

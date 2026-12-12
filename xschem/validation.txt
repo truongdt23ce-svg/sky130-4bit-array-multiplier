@@ -1,0 +1,6 @@
+Historical schematic-only validation (before layout work):
+Xschem 3.4.4 real parser and netlister: PASS.
+No undriven/open-node diagnostics on entry-page netlisting.
+All seven emitted subcircuits match original SPICE exactly: port order, instance names, connectivity, model names, W/L.
+The original transistor netlist passed 256/256 on user WSL. This drawing was not independently rerun in analog simulation here.
+No Magic layout/DRC/LVS/PEX claimed.

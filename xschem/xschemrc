@@ -1,0 +1,4 @@
+# Self-contained symbols in this directory; SKY130 models remain external.
+set XSCHEM_LIBRARY_PATH [list .]
+set netlist_dir [file join [pwd] generated]
+file mkdir $netlist_dir

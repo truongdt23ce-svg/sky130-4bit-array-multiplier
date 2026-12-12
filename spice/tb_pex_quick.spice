@@ -1,0 +1,41 @@
+* Post-layout RC simulation
+.lib "/path/to/sky130B/libs.tech/ngspice/sky130.lib.spice" tt
+.include "layout/multiplier_pex_rc.spice"
+
+VSUPPLY VDD 0 1.8
+
+VA0 A0 0 1.8
+VA1 A1 0 1.8
+VA2 A2 0 PWL(0 0 10n 0 10.05n 1.8)
+VA3 A3 0 PWL(0 0 10n 0 10.05n 1.8)
+
+VB0 B0 0 1.8
+VB1 B1 0 PWL(0 0 10n 0 10.05n 1.8)
+VB2 B2 0 1.8
+VB3 B3 0 PWL(0 0 10n 0 10.05n 1.8)
+
+XDUT A0 A1 A2 A3 B0 B1 B2 B3
++ P0 P1 P2 P3 P4 P5 P6 P7 VDD 0 multiplier_flat
+
+CL0 P0 0 10f
+CL1 P1 0 10f
+CL2 P2 0 10f
+CL3 P3 0 10f
+CL4 P4 0 10f
+CL5 P5 0 10f
+CL6 P6 0 10f
+CL7 P7 0 10f
+
+.save v(P0) v(P1) v(P2) v(P3)
++ v(P4) v(P5) v(P6) v(P7) i(VSUPPLY)
+
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+tran 0.5n 100n 0 0.1n
+set wr_singlescale
+set wr_vecnames
+wrdata reports/pex_quick.txt v(P0) v(P1) v(P2) v(P3) v(P4) v(P5) v(P6) v(P7)
+quit
+.endc
+.end

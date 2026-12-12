@@ -1,0 +1,26 @@
+# Generated tool outputs
+asic/**/runs/
+build/
+*.vvp
+*.wlf
+work/
+project13_work/
+transcript
+modelsim.ini
+__pycache__/
+*.pyc
+xschem/generated/
+layout/*.ext
+!layout/sky130_fd_pr__nfet_01v8_GBDBT9.ext
+reports/spice_truth_table.txt
+reports/pex_truth_table.txt
+reports/pex_quick.txt
+reports/environment.txt
+reports/questa.log
+reports/assertions.txt
+*.bak
+*~
+*.swp
+.vscode/
+.DS_Store
+Thumbs.db

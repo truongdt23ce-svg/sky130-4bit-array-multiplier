@@ -1,0 +1,7 @@
+P1: 0.8399 ns
+P2: 1.5573 ns
+P3: 3.2770 ns
+P5: 4.4418 ns
+P6: 4.1145 ns
+P7: 2.3681 ns
+MAX OBSERVED DELAY: 4.4418 ns

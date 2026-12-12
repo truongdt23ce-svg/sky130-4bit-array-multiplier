@@ -1,0 +1,2 @@
+PASS: SPICE hierarchy ideal-switch truth table 256/256; no output floats/rail shorts
+PASS: RTL cell connectivity 256/256; 4 HA and 8 FA

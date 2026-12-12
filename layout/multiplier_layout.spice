@@ -1,0 +1,83 @@
+* NGSPICE file created from array_multiplier_4bit.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_01v8_V7STJ5 a_15_n200# w_n211_n419# a_n33_n297# a_n73_n200#
+X0 a_15_n200# a_n33_n297# a_n73_n200# w_n211_n419# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_8W6KKV a_n73_n100# a_n33_n188# a_15_n100# a_n175_n274#
+X0 a_15_n100# a_n33_n188# a_n73_n100# a_n175_n274# sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt inv A Y VDD VSS
+Xsky130_fd_pr__pfet_01v8_V7STJ5_0 Y VDD A VDD sky130_fd_pr__pfet_01v8_V7STJ5
+Xsky130_fd_pr__nfet_01v8_8W6KKV_0 VSS A Y VSS sky130_fd_pr__nfet_01v8_8W6KKV
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_GBDBT9 a_15_n200# a_n175_n374# a_n73_n200# a_n33_n288#
+X0 a_15_n200# a_n33_n288# a_n73_n200# a_n175_n374# sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt nand2 A B Y VDD VSS
+Xsky130_fd_pr__pfet_01v8_V7STJ5_0 Y VDD A VDD sky130_fd_pr__pfet_01v8_V7STJ5
+Xsky130_fd_pr__pfet_01v8_V7STJ5_1 Y VDD B VDD sky130_fd_pr__pfet_01v8_V7STJ5
+Xsky130_fd_pr__nfet_01v8_GBDBT9_0 m1_158_n718# VSS Y A sky130_fd_pr__nfet_01v8_GBDBT9
+Xsky130_fd_pr__nfet_01v8_GBDBT9_1 VSS VSS m1_158_n718# B sky130_fd_pr__nfet_01v8_GBDBT9
+.ends
+
+.subckt and2 Y VDD B A VSS
+Xinv_0 inv_0/A Y VDD VSS inv
+Xnand2_0 A B inv_0/A VDD VSS nand2
+.ends
+
+.subckt xor2 A B Y VDD VSS
+Xnand2_0 A B N VDD VSS nand2
+Xnand2_1 A N U VDD VSS nand2
+Xnand2_2 B N V VDD VSS nand2
+Xnand2_3 U V Y VDD VSS nand2
+.ends
+
+.subckt ha A B S C VDD VSS
+Xxor2_0 A B S VDD VSS xor2
+Xand2_0 C VDD B A VSS and2
+.ends
+
+.subckt fa A B CI S CO VDD VSS
+Xxor2_0 A B X VDD VSS xor2
+Xxor2_1 X CI S VDD VSS xor2
+Xnand2_0 A B NG VDD VSS nand2
+Xnand2_1 X CI NT VDD VSS nand2
+Xnand2_2 NG NT CO VDD VSS nand2
+.ends
+
+.subckt array_multiplier_4bit A0 A1 A2 A3 B0 B1 B2 B3 P0 P1 P2 P3 P4 P5 P6 P7 VDD
++ VSS
+Xand2_9 PP_2_1 VDD B2 A1 VSS and2
+Xand2_10 PP_2_2 VDD B2 A2 VSS and2
+Xand2_11 PP_2_3 VDD B2 A3 VSS and2
+Xha_0 PP_0_1 PP_1_0 P1 C1_0 VDD VSS ha
+Xand2_12 PP_3_0 VDD B3 A0 VSS and2
+Xha_1 PP_1_3 PP_2_2 S1_2 C1_3 VDD VSS ha
+Xand2_13 PP_3_1 VDD B3 A1 VSS and2
+Xha_3 S2_0 C2_0 P3 C3_0 VDD VSS ha
+Xha_2 S1_0 C1_0 P2 C2_0 VDD VSS ha
+Xand2_14 PP_3_2 VDD B3 A2 VSS and2
+Xand2_15 PP_3_3 VDD B3 A3 VSS and2
+Xfa_0 PP_0_2 PP_1_1 PP_2_0 S1_0 C1_1 VDD VSS fa
+Xfa_1 PP_0_3 PP_1_2 PP_2_1 S1_1 C1_2 VDD VSS fa
+Xfa_2 S1_1 C1_1 PP_3_0 S2_0 C2_1 VDD VSS fa
+Xfa_3 S1_2 C1_2 PP_3_1 S2_1 C2_2 VDD VSS fa
+Xfa_4 PP_2_3 C1_3 PP_3_2 S2_2 C2_3 VDD VSS fa
+Xfa_5 S2_1 C2_1 C3_0 P4 C3_1 VDD VSS fa
+Xfa_6 S2_2 C2_2 C3_1 P5 C3_2 VDD VSS fa
+Xfa_7 PP_3_3 C2_3 C3_2 P6 P7 VDD VSS fa
+Xand2_0 P0 VDD B0 A0 VSS and2
+Xand2_1 PP_0_1 VDD B0 A1 VSS and2
+Xand2_2 PP_0_2 VDD B0 A2 VSS and2
+Xand2_4 PP_1_0 VDD B1 A0 VSS and2
+Xand2_3 PP_0_3 VDD B0 A3 VSS and2
+Xand2_5 PP_1_1 VDD B1 A1 VSS and2
+Xand2_6 PP_1_2 VDD B1 A2 VSS and2
+Xand2_7 PP_1_3 VDD B1 A3 VSS and2
+Xand2_8 PP_2_0 VDD B2 A0 VSS and2
+.ends
+

@@ -1,0 +1,45 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797035427
+<< locali >>
+rect 898 1527 948 1583
+rect 1540 1532 2294 1604
+rect 902 263 952 319
+rect 1544 260 2292 334
+<< metal1 >>
+rect 424 949 448 1003
+rect 1372 937 1396 991
+rect 2414 914 2482 922
+rect 2414 862 2422 914
+rect 2474 862 2482 914
+rect 2414 854 2482 862
+<< via1 >>
+rect 2422 862 2474 914
+<< metal2 >>
+rect 2414 920 2482 922
+rect 6 914 2484 920
+rect 6 862 2422 914
+rect 2474 862 2484 914
+rect 6 854 2484 862
+rect 2543 715 2559 811
+use inv  inv_0
+timestamp 1796908601
+transform 1 0 2391 0 1 -255
+box -153 239 269 2131
+use nand2  nand2_0
+timestamp 1796998215
+transform 1 0 318 0 1 1201
+box -316 -1203 1279 785
+<< labels >>
+rlabel metal1 424 949 448 1003 7 A
+port 1 w signal input
+rlabel metal1 1372 937 1396 991 7 B
+port 2 w signal input
+rlabel metal2 2543 715 2559 811 3 Y
+port 3 e signal output
+rlabel locali 898 1527 948 1583 1 VDD
+port 4 n power bidirectional
+rlabel locali 902 263 952 319 5 VSS
+port 5 s ground bidirectional
+<< end >>
